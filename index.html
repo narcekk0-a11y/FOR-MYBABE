@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ayass ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Indie+Flower&family=Quicksand:wght@400;600;700&family=Amatic+SC:wght@700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffc1df, #f092be, #ffd6e9);
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 35px 12px;
+}
+
+/* JUDUL */
+.heading {
+    color: white;
+    text-align: center;
+    font-family: 'Amatic SC', cursive;
+    font-size: 42px;
+    text-shadow: 2px 3px 5px #d85b9b;
+    margin-bottom: 25px;
+}
+
+/* TOMBOL MUSIK */
+.music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    width: 60px;
+    height: 60px;
+    border: 3px solid white;
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    background: #ffb6d9;
+    box-shadow: 0 4px 15px #d85b9b;
+}
+
+.music-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.music-button.playing {
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* BUKU */
+.book-container {
+    width: 320px;
+    height: 440px;
+    perspective: 2000px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* HALAMAN */
+.page {
+    position: absolute;
+    inset: 0;
+    background: #fffafd;
+    border: 2px solid #f7b6d4;
+    border-radius: 5px 12px 12px 5px;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.9s ease;
+    backface-visibility: hidden;
+    box-shadow: 3px 5px 15px rgba(120, 40, 80, 0.2);
+    overflow: hidden;
+}
+
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* ISI HALAMAN */
+.page-content {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    background:
+        radial-gradient(#ffd3e6 0.8px, transparent 0.8px);
+    background-size: 18px 18px;
+}
+
+.page h2 {
+    font-family: 'Amatic SC', cursive;
+    color: #ed64a7;
+    font-size: 37px;
+    margin: 4px 0 12px;
+    flex-shrink: 0;
+}
+
+.page h1 {
+    font-family: 'Amatic SC', cursive;
+    color: #ed64a7;
+    font-size: 25px;
+    margin: 4px 0 12px;
+    flex-shrink: 0;
+}
+
+.page p {
+    color: #80516b;
+    font-family: 'Indie Flower', cursive;
+    font-size: 8px;
+    line-height: 1,3;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d85b9b;
+    font-size: 13px;
+    font-weight: bold;
+    z-index: 100;
+    margin: 0;
+}
+
+/* COVER */
+.cover {
+    background: linear-gradient(145deg, #ffb6d7, #ffe2ef);
+}
+
+.cover .page-content {
+    background: linear-gradient(145deg, #ffe4f0, #ffb6d7);
+    justify-content: center;
+}
+
+.cover h1 {
+    color: #e74e98;
+    font-family: 'Amatic SC', cursive;
+    font-size: 48px;
+    margin: 12px 0;
+}
+
+.cover img {
+    width: 190px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px #dc77a6;
+}
+
+.cover p {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+/* ==================================
+   ALBUM POLAROID
+================================== */
+
+.polaroid-grid {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 8px;
+    padding: 4px 3px 20px;
+    align-items: center;
+    justify-items: center;
+}
+
+/* BINGKAI POLAROID */
+.polaroid {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 5px 5px 15px;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow:
+        0 3px 7px rgba(90, 40, 65, 0.18),
+        0 1px 2px rgba(90, 40, 65, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* GAMBAR DI DALAM POLAROID */
+.polaroid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 1px;
+}
+
+/* TEKS KECIL POLAROID */
+.polaroid-caption {
+    color: #b66b91;
+    font-family: 'Indie Flower', cursive;
+    font-size: 9px;
+    line-height: 1;
+    margin-top: 4px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* EFEK HOVER */
+.polaroid:hover {
+    z-index: 20;
+    box-shadow: 0 7px 15px rgba(90, 40, 65, 0.25);
+}
+
+/* HALAMAN 3: TIGA FOTO AYAS */
+.ayas-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr 1fr;
+}
+
+.ayas-grid-3 .polaroid:last-child {
+    grid-column: 1 / 3;
+    width: 58%;
+}
+
+/* HALAMAN 4: EMPAT FOTO AYAS */
+.ayas-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+/* HALAMAN ROBLOX: DELAPAN FOTO */
+.roblox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding-top: 2px;
+    padding-bottom: 18px;
+}
+
+.roblox-grid .polaroid {
+    padding: 4px 4px 12px;
+}
+
+/* HALAMAN ROBLOX */
+.roblox-page h1 {
+    font-size: 23px;
+    margin: 0 0 5px;
+}
+
+/* DEKORASI HELLO KITTY */
+.foto-khususht1 {
+    width: 70px;
+    height: 100px;
+    object-fit: cover;
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+}
+
+.foto-khususht2 {
+    width: 60px;
+    height: 90px;
+    object-fit: cover;
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+}
+.foto-khususht3 {
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+    position: absolute;
+    transform: rotate(-35deg);
+    top: 25px;
+    right: 100px;
+}
+.foto-khususht4 {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    position: absolute;
+    transform: rotate(-10deg);
+    bottom: 80px;
+    right: 0px;
+}
+.foto-khususht5 {
+    width: 70px;
+    height: 100px;
+    object-fit: cover;
+    position: absolute;
+    transform: rotate(-10deg);
+    bottom: 80px;
+    left: 10px;
+}
+.foto-khususht6 {
+    width: 80px;
+    height: 90px;
+    object-fit: cover;
+    position: absolute;
+    transform: rotate(-20deg);
+    top: 185px;
+    right: 110px;
+}
+.foto-khususht7 {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    position: absolute;
+    transform: rotate(-20deg);
+    top: 195px;
+    right: 130px;
+}
+/* BACK COVER */
+.back-cover-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.back-cover-content h2 {
+    width: 100%;
+    color: #e66ca5;
+    font-size: 38px;
+    text-align: center;
+    margin: 5px 0 15px;
+}
+
+.back-cover-content p {
+    font-size: 11px;
+    line-height: 1.3;
+    margin: 5px 0;
+}
+
+/* KONTROL */
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.controls button {
+    border: none;
+    background: linear-gradient(135deg, #ff69b4, #ed4e99);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px #d879a7;
+    transition: 0.3s;
+}
+
+.controls button:hover {
+    transform: translateY(-3px);
+}
+
+.controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.page-info {
+    color: white;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* POPUP FOTO */
+#fotoPopup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#fotoBesar {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 8px solid white;
+    border-bottom-width: 25px;
+    border-radius: 2px;
+    box-shadow: 0 5px 25px rgba(255, 255, 255, 0.3);
+}
+
+.tutup-popup {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 380px) {
+    .book-container {
+        width: 285px;
+        height: 410px;
+    }
+
+    .cover img {
+        width: 165px;
+        height: 205px;
+    }
+}
+
+@media (max-height: 600px) {
+    body {
+        padding-top: 65px;
+    }
+
+    .book-container {
+        height: 370px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOMBOL MUSIK -->
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+    <img id="musicIcon"
+         src="hellokitty/hellokittysantai.jpg"
+         alt="Musik">
+</button>
+
+<audio id="music" loop>
+    <source src="music/meu amor.mp3" type="audio/mpeg">
+</audio>
+
+<h1 class="heading">A Little Book For You ♡</h1>
+
+<!-- BUKU -->
+<div class="book-container">
+<div class="book" id="book">
+
+    <!-- COVER -->
+    <div class="page cover">
+        <div class="page-content">
+            <h1>Happy Birthday</h1>
+
+            <img id="coverImage"
+                 src="hellokitty/hellokitty.jpg"
+                 alt="Hello Kitty">
+
+            <p>For My Special Person ♡</p>
+            <h2>Deffaays</h2>
+            <p>Open Me ♡</p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 1 -->
+    <div class="page">
+        <div class="page-content">
+            <h2>Happy Birthday ♡</h2>
+
+            <p>Selamat ulang tahun, Sayanggg,</p>
+            <p>Semoga sehat selalu dan bahagia,</p>
+            <p>Semoga panjang umur,</p>
+            <p>Semoga hal-hal baik selalu datang kepadamu,</p>
+            <p>Tetaplah jadi Princess yang cantik dan imut,</p>
+            <p>Jadi onty yang baddie,</p>
+            <p>Soalnya aku suka dengan dua kepribadianmu itu,</p>
+            <p>Terima kasih sudah hadir,</p>
+            <p>Dan menjadi bagian dari ceritaku.</p>
+            <p>Sekali lagi,</p>
+            <p>Selamat ulang tahun, Sayangku.</p>
+
+            <p class="page-number">01</p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2 -->
+    <div class="page">
+        <div class="page-content">
+            <h2>A Little Wish for You ♡</h2>
+
+            <p>Semoga di umur yang baru ini, kamu selalu diberikan kesehatan, kebahagiaan, dan segala hal baik yang mungkin belum pernah kamu bayangkan.</p>
+
+            <p>Semoga setiap langkah yang kamu ambil selalu dipermudah, setiap impian yang kamu perjuangkan perlahan menjadi kenyataan, dan setiap doa yang kamu panjatkan menemukan jalannya untuk terkabul.</p>
+
+            <p>Jika suatu hari dunia terasa melelahkan, semoga kamu selalu punya alasan untuk tersenyum dan kekuatan untuk melewati semuanya.</p>
+
+            <p>Jangan pernah merasa bahwa kamu harus menjadi sempurna untuk bisa bahagia. Tetaplah menjadi diri sendiri, dengan segala keunikan dan dua kepribadian lucu yang pringses sama onty aku suka itu</p>
+
+            <p>Semoga tahun ini membawa lebih banyak cerita indah, kesempatan baru, dan orang-orang baik yang selalu menghargai kehadiranmu.</p>
+
+            <p>Teruslah tumbuh, teruslah bersinar, dan jangan pernah kehilangan senyuman mu yang indah itu.</p>
+
+            <p>Happy birthday. Semoga semua hal baik selalu menemukan jalan menuju dirimu.</p>
+
+            <p>— Narr ♡</p>
+
+            <p class="page-number">02</p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: AYAS 1, 2, 5 -->
+    <div class="page">
+        <div class="page-content">
+            <h2>favorite moments ♡</h2>
+
+            <div class="polaroid-grid ayas-grid-3">
+
+                <div class="polaroid" onclick="bukaFoto('ayas/Ayas1.jpeg')">
+                    <img src="ayas/Ayas1.jpeg" alt="Ayas 1">
+                    <span class="polaroid-caption">♡ memories ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('ayas/Ayas2.jpeg')">
+                    <img src="ayas/Ayas2.jpeg" alt="Ayas 2">
+                    <span class="polaroid-caption">♡ sweet day ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('ayas/Ayas5.jpeg')">
+                    <img src="ayas/Ayas5.jpeg" alt="Ayas 5">
+                    <span class="polaroid-caption">♡ favorite ♡</span>
+                </div>
+                
+            </div>
+            <img src="hellokitty/pita.png"
+                 class="foto-khususht3"
+                 alt="Hello Kitty">
+            <img src="hellokitty/bunga.png"
+                 class="foto-khususht7"
+                 alt="Hello Kitty">
+            <img src="hellokitty/kucing.png"
+                 class="foto-khususht5"
+                 alt="Hello Kitty">
+            <img src="hellokitty/hellokittylove.png"
+                 class="foto-khususht4"
+                 alt="Hello Kitty">
+            <p class="page-number">03</p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 4: AYAS 3, 4, 6, 7 -->
+    <div class="page">
+        <div class="page-content">
+            <h2>favorite moments ♡</h2>
+
+            <div class="polaroid-grid ayas-grid-4">
+
+                <div class="polaroid" onclick="bukaFoto('ayas/Ayas3.jpeg')">
+                    <img src="ayas/Ayas3.jpeg" alt="Ayas 3">
+                    <span class="polaroid-caption">♡ lovely ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('ayas/Ayas4.jpeg')">
+                    <img src="ayas/Ayas4.jpeg" alt="Ayas 4">
+                    <span class="polaroid-caption">♡ moments ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('ayas/Ayas6.jpeg')">
+                    <img src="ayas/Ayas6.jpeg" alt="Ayas 6">
+                    <span class="polaroid-caption">♡ happiness ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('ayas/Ayas7.jpeg')">
+                    <img src="ayas/Ayas7.jpeg" alt="Ayas 7">
+                    <span class="polaroid-caption">♡ forever ♡</span>
+                </div>
+
+            </div>
+            <img src="hellokitty/bungaht.png"
+                 class="foto-khususht6"
+                 alt="Hello Kitty">
+
+            <p class="page-number">04</p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 5: ROBLOX 1–8 -->
+    <div class="page">
+        <div class="page-content roblox-page">
+            <h1>favorite moments in roblox ♡</h1>
+
+            <div class="polaroid-grid roblox-grid">
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox1.png')">
+                    <img src="roblox/roblox1.png" alt="Roblox 1">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox2.png')">
+                    <img src="roblox/roblox2.png" alt="Roblox 2">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox3.png')">
+                    <img src="roblox/roblox3.png" alt="Roblox 3">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox4.png')">
+                    <img src="roblox/roblox4.png" alt="Roblox 4">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox5.png')">
+                    <img src="roblox/roblox5.png" alt="Roblox 5">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox6.png')">
+                    <img src="roblox/roblox6.png" alt="Roblox 6">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox7.jpg')">
+                    <img src="roblox/roblox7.jpg" alt="Roblox 7">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox8.jpg')">
+                    <img src="roblox/roblox8.jpg" alt="Roblox 8">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+            </div>
+
+            <p class="page-number">05</p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 6: ROBLOX 9–16 -->
+    <div class="page">
+        <div class="page-content roblox-page">
+            <h1>favorite moments in roblox ♡</h1>
+
+            <div class="polaroid-grid roblox-grid">
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox9.jpg')">
+                    <img src="roblox/roblox9.jpg" alt="Roblox 9">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox10.jpg')">
+                    <img src="roblox/roblox10.jpg" alt="Roblox 10">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox11.jpg')">
+                    <img src="roblox/roblox11.jpg" alt="Roblox 11">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox12.jpg')">
+                    <img src="roblox/roblox12.jpg" alt="Roblox 12">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox13.jpg')">
+                    <img src="roblox/roblox13.jpg" alt="Roblox 13">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox14.jpg')">
+                    <img src="roblox/roblox14.jpg" alt="Roblox 14">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox15.jpg')">
+                    <img src="roblox/roblox15.jpg" alt="Roblox 15">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+                <div class="polaroid" onclick="bukaFoto('roblox/roblox16.jpg')">
+                    <img src="roblox/roblox16.jpg" alt="Roblox 16">
+                    <span class="polaroid-caption">♡ roblox ♡</span>
+                </div>
+
+            </div>
+
+            <p class="page-number">06</p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 7: BACK COVER -->
+    <div class="page">
+        <div class="page-content back-cover-content">
+
+            <h2>last words for you ♡</h2>
+
+            <p>Maaf yaa sayanggku,</p>
+            <p>Kalau aku belum bisa kasih hadiah yang lebih bagus,</p>
+            <p>Tapi aku berharap buku ini bisa jadi hadiah yang berkesan buat kamu,</p>
+            <p>Aku berharap kamu suka sama pemberianku yang ngga seberapa ini,</p>
+            <p>Semoga kita bisa bareng bareng terus yaa sayangg,</p>
+            <p>Semoga kamu bisa lebih terbuka ke aku</p>
+            <p>Dan dengan ini aku berharap, aku bisa menjadi prioritas kamu</p>
+            <p>Sekali lagi</p>
+            <p>Selamat ulang tahun yaa Pacarku yang paling aku Sayangi ♡</p>
+            <p>LOVE YOU MORE SAYANGG ♡</p>
+
+            <img src="hellokitty/hellokittyforu.png"
+                 class="foto-khususht1"
+                 alt="Hello Kitty">
+
+            <img src="hellokitty/hellokittybunga.png"
+                 class="foto-khususht2"
+                 alt="Hello Kitty">
+
+            <p class="page-number">END</p>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<!-- TOMBOL HALAMAN -->
+<div class="controls">
+    <button id="prevButton" onclick="prevPage()">❮ Back</button>
+    <button id="nextButton" onclick="nextPage()">Next ❯</button>
+</div>
+
+<div class="page-info" id="pageInfo">Cover</div>
+
+<!-- POPUP FOTO -->
+<div id="fotoPopup" onclick="tutupFoto()">
+    <span class="tutup-popup">&times;</span>
+    <img id="fotoBesar" src="" alt="Foto diperbesar">
+</div>
+
+<script>
+// ==================================
+// POPUP FOTO
+// ==================================
+
+function bukaFoto(src) {
+    const popup = document.getElementById("fotoPopup");
+    const gambar = document.getElementById("fotoBesar");
+
+    gambar.src = src;
+    popup.style.display = "flex";
+}
+
+function tutupFoto() {
+    document.getElementById("fotoPopup").style.display = "none";
+}
+
+document.getElementById("fotoBesar").addEventListener("click", function(event) {
+    event.stopPropagation();
+});
+
+
+// ==================================
+// SISTEM BUKU
+// ==================================
+
+const pages = document.querySelectorAll(".book > .page");
+let currentPage = 0;
+
+pages.forEach((page, index) => {
+    page.style.zIndex = pages.length - index;
+});
+
+function updateBook() {
+    const prevButton = document.getElementById("prevButton");
+    const nextButton = document.getElementById("nextButton");
+    const info = document.getElementById("pageInfo");
+
+    prevButton.disabled = currentPage === 0;
+    nextButton.disabled = currentPage === pages.length - 1;
+
+    if (currentPage === 0) {
+        info.textContent = "Cover";
+    } else if (currentPage === pages.length - 1) {
+        info.textContent = "Buku Selesai ♡";
+    } else {
+        info.textContent = "Halaman " + currentPage;
+    }
+}
+
+function nextPage() {
+    if (currentPage >= pages.length - 1) return;
+
+    pages[currentPage].classList.add("flipped");
+    currentPage++;
+
+    updateBook();
+}
+
+function prevPage() {
+    if (currentPage <= 0) return;
+
+    currentPage--;
+    pages[currentPage].classList.remove("flipped");
+
+    updateBook();
+}
+
+updateBook();
+
+
+// ==================================
+// SISTEM MUSIK
+// ==================================
+
+const music = document.getElementById("music");
+const button = document.getElementById("musicButton");
+const musicIcon = document.getElementById("musicIcon");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play().catch(error => {
+            console.log("Musik gagal diputar:", error);
+        });
+    } else {
+        music.pause();
+    }
+}
+
+music.addEventListener("play", function() {
+    musicIcon.src = "hellokitty/hellokittymusic.jpg";
+    button.classList.add("playing");
+});
+
+music.addEventListener("pause", function() {
+    musicIcon.src = "hellokitty/hellokittysantai.jpg";
+    button.classList.remove("playing");
+});
+
+
+// ==================================
+// KEMIRINGAN ACAK POLAROID
+// ==================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const semuaAlbum = document.querySelectorAll(".polaroid-grid");
+
+    semuaAlbum.forEach((album, albumIndex) => {
+
+        const foto = album.querySelectorAll(".polaroid");
+        const namaPenyimpanan = "polaroid_angle_" + albumIndex;
+
+        // Periksa apakah kemiringan sudah tersimpan
+        const tersimpan = localStorage.getItem(namaPenyimpanan);
+
+        if (tersimpan) {
+            try {
+                const sudut = JSON.parse(tersimpan);
+
+                foto.forEach((bingkai, index) => {
+                    if (sudut[index] !== undefined) {
+                        bingkai.style.rotate = sudut[index] + "deg";
+                    }
+                });
+
+                return;
+            } catch (error) {
+                console.log("Data kemiringan tidak valid.");
+            }
+        }
+
+        // Buat kemiringan baru
+        const daftarSudut = [];
+
+        foto.forEach(bingkai => {
+            const sudut = Math.floor(Math.random() * 9) - 4;
+
+            daftarSudut.push(sudut);
+            bingkai.style.rotate = sudut + "deg";
+        });
+
+        // Simpan supaya tidak berubah saat reload
+        localStorage.setItem(
+            namaPenyimpanan,
+            JSON.stringify(daftarSudut)
+        );
+    });
+
+});
+</script>
+
+</body>
+</html>
